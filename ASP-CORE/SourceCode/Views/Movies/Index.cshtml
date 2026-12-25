@@ -1,0 +1,55 @@
+@model IEnumerable<_89244020117_DaoNgocHoangYen.Models.Movie>
+
+@{
+    ViewData["Title"] = "Sản phẩm";
+}
+
+<section class="movie-store">
+    <header class="store-header">
+        <div>
+            <span class="store-kicker">GÓC MUA SẮM · 89244020117</span>
+            <h1>Sản phẩm nổi bật</h1>
+            <p>Đào Ngọc Hoàng Yến · Khám phá những lựa chọn dành cho bạn</p>
+        </div>
+        <a class="store-add-button" asp-action="Create">＋ Thêm sản phẩm</a>
+    </header>
+
+    <div class="product-grid">
+        @foreach (var item in Model ?? Enumerable.Empty<_89244020117_DaoNgocHoangYen.Models.Movie>())
+        {
+            <article class="product-card">
+                <a class="product-image-wrap" asp-action="Details" asp-route-id="@item.ID" aria-label="Xem @item.Title">
+                    <img class="product-image"
+                         src="@(string.IsNullOrWhiteSpace(item.PicturePath) ? "/images/noimage.jpg" : item.PicturePath)"
+                         alt="@item.Title"
+                         loading="lazy" />
+                </a>
+
+                <div class="product-content">
+                    <span class="product-category">@(item.GenreObj?.Name ?? "Chưa phân loại")</span>
+                    <h2>@item.Title</h2>
+                    <p class="product-price">@item.Price.ToString("N0") đ</p>
+
+                    <div class="product-meta">
+                        <span>Ngày phát hành: @item.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                        <span class="product-rating"><span aria-hidden="true">★</span> @item.Rated</span>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(item.Summary))
+                    {
+                        <p class="product-summary">@item.Summary</p>
+                    }
+
+                    <div class="product-actions">
+                        <a class="buy-button" asp-action="AddToCart" asp-route-id="@item.ID">♡ Mua</a>
+                        <div class="manage-buttons">
+                            <a class="manage-button edit-button" asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                            <a class="manage-button details-button" asp-action="Details" asp-route-id="@item.ID">Xem</a>
+                            <a class="manage-button delete-button" asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+</section>

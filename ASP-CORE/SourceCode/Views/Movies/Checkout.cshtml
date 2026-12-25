@@ -1,0 +1,55 @@
+@model _89244020117_DaoNgocHoangYen.Models.ShippingDetail
+
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<section class="checkout-page">
+    <header class="checkout-heading">
+        <span class="checkout-icon" aria-hidden="true">📦</span>
+        <div>
+            <span class="cart-eyebrow">HOÀN TẤT ĐƠN HÀNG</span>
+            <h1>Thông tin giao hàng</h1>
+            <p>Vui lòng điền thông tin để chúng tôi giao hàng đến bạn.</p>
+        </div>
+    </header>
+
+    <div class="checkout-card">
+        <form asp-action="Checkout" method="post">
+            <div asp-validation-summary="All" class="text-danger checkout-validation"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" autocomplete="name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" autocomplete="street-address" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Mobile" class="form-label"></label>
+                <input asp-for="Mobile" class="form-control" autocomplete="tel" />
+                <span asp-validation-for="Mobile" class="text-danger"></span>
+            </div>
+
+            <div class="checkout-actions">
+                <a class="continue-shopping" asp-controller="Movies" asp-action="Cart">← Quay lại giỏ hàng</a>
+                <button type="submit" class="checkout-button">Hoàn thành đơn hàng</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

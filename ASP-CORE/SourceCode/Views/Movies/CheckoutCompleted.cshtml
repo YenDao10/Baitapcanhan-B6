@@ -1,0 +1,31 @@
+@model OrderConfirmationViewModel
+
+@{
+    ViewBag.Title = "Đặt hàng thành công";
+}
+
+<section class="order-confirmation">
+    <div class="order-confirmation-card">
+        <div class="order-confirmation-icon" aria-hidden="true">🎉</div>
+        <p class="order-confirmation-eyebrow">GÓC MUA SẮM</p>
+        <h1>Đặt hàng thành công!</h1>
+        <p class="order-confirmation-greeting">Cảm ơn <strong>@Model.CustomerName</strong> đã mua sắm tại Góc Mua Sắm.</p>
+
+        <div class="order-confirmation-details">
+            <p>Mã hóa đơn: <strong class="order-confirmation-id">#@Model.OrderId</strong></p>
+            <p>Tổng tiền: <strong class="order-confirmation-total">@Model.Total.ToString("N0") VNĐ</strong></p>
+        </div>
+
+        @if (Model.EmailSent)
+        {
+            <p class="order-confirmation-note">Thông tin xác nhận đơn hàng đã được gửi đến <strong>@Model.Email</strong>.</p>
+        }
+        else
+        {
+            <p class="order-confirmation-note">Đơn hàng đã được lưu thành công. Hiện chưa thể gửi email xác nhận đến <strong>@Model.Email</strong>.</p>
+        }
+
+        <a class="order-confirmation-button" asp-controller="Movies" asp-action="Index">← Quay lại trang chủ</a>
+    </div>
+</section>
+

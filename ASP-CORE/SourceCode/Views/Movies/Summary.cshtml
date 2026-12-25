@@ -1,0 +1,15 @@
+@model _89244020117_DaoNgocHoangYen.Models.HoaDon
+
+@{
+    var items = Model?.ChiTietHoaDons?.Where(item => item != null) ?? Enumerable.Empty<_89244020117_DaoNgocHoangYen.Models.ChiTietHoaDon>();
+    var total = Model?.TongTien ?? 0m;
+}
+
+<div class="store-cart-summary">
+    <span>
+        <strong>Giỏ hàng của bạn:</strong>
+        @items.Sum(item => item.SoLuong) sản phẩm,
+        @total.ToString("N0") VNĐ
+    </span>
+    <a class="cart-summary-checkout" asp-controller="Movies" asp-action="Checkout">Thanh toán</a>
+</div>

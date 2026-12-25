@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/publish/
+**/.vs/
+**/*.db
+**/*.sqlite
+**/*.log
+**/*.user
+**/*.suo
+**/*.zip
+**/appsettings.json
+**/appsettings.*.json
+!**/appsettings.example.json
